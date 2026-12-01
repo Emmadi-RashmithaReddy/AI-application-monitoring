@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Application Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>AI Application<br>Monitoring</h2>
+
+        <nav>
+            <a href="#" class="active"
+               onclick="showSection('dashboard', event); return false;">Dashboard</a>
+            <a href="#"
+               onclick="showSection('applications', event); return false;">Applications</a>
+            <a href="#"
+               onclick="showSection('incidents', event); return false;">Incidents</a>
+            <a href="#"
+               onclick="showSection('rootcause', event); return false;">Root Cause Analysis</a>
+            <a href="#"
+               onclick="showSection('logs', event); return false;">Application Logs</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h1 id="pageTitle">Monitoring Dashboard</h1>
+            <span class="status">Monitoring Demo</span>
+        </header>
+
+        <section id="dashboard" class="page-section">
+            <div class="cards">
+                <article class="card">
+                    <p>Total Applications</p>
+                    <h2 id="applicationCount">—</h2>
+                </article>
+                <article class="card">
+                    <p>Healthy Applications</p>
+                    <h2 id="healthyCount">—</h2>
+                </article>
+                <article class="card">
+                    <p>Warnings</p>
+                    <h2 id="warningCount">—</h2>
+                </article>
+                <article class="card">
+                    <p>Critical Issues</p>
+                    <h2 id="criticalCount">—</h2>
+                </article>
+            </div>
+
+            <div class="panel">
+                <h2>AI Monitoring Overview</h2>
+                <div class="metrics">
+                    <div class="metric">
+                        <p>AI Confidence</p>
+                        <h3 id="aiConfidence">—</h3>
+                    </div>
+                    <div class="metric">
+                        <p>Monitoring</p>
+                        <h3>Dashboard Ready</h3>
+                    </div>
+                    <div class="metric">
+                        <p>Analysis</p>
+                        <h3>Demo Mode</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Quick Actions</h2>
+                <p>Refresh data from the monitoring backend or view a demonstration analysis.</p>
+                <button onclick="refreshDashboard()">Refresh Dashboard</button>
+                <button onclick="showSection('rootcause')">Root Cause Analysis</button>
+            </div>
+        </section>
+
+        <section id="applications" class="page-section hidden">
+            <div class="panel">
+                <h2>Applications</h2>
+                <p>Application details will appear here when provided by the backend.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application</th>
+                            <th>Status</th>
+                            <th>Information</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Demo API</td>
+                            <td>Awaiting backend data</td>
+                            <td>Connect the monitoring service</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="incidents" class="page-section hidden">
+            <div class="panel">
+                <h2>Incidents</h2>
+                <p>Detected incidents will appear here after incident detection is connected.</p>
+            </div>
+        </section>
+
+        <section id="rootcause" class="page-section hidden">
+            <div class="panel">
+                <h2>Automated Root Cause Analysis</h2>
+                <p>
+                    Run the demonstration to see an example probable cause
+                    and recommended troubleshooting steps. This is not yet
+                    connected to a real machine-learning model.
+                </p>
+                <button onclick="runAnalysis()">Run Demo Analysis</button>
+            </div>
+        </section>
+
+        <section id="logs" class="page-section hidden">
+            <div class="panel">
+                <h2>Application Logs</h2>
+                <p>Application logs will appear here when the backend supplies them.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="notification" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
