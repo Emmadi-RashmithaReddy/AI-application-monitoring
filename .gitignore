@@ -4,3 +4,5 @@ _pycache_/
 .env
 .vscode/
 .venv/
+
+data/*.db
