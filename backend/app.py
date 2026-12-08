@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import settings
-from backend.routes import health
+from backend.routes import health, metrics
 
 app = FastAPI(
     title=settings.app_title,
@@ -18,3 +18,4 @@ app.add_middleware(
 )
 
 app.include_router(health.router, prefix="/api")
+app.include_router(metrics.router, prefix="/api")
