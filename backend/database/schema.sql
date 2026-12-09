@@ -83,3 +83,17 @@ CREATE TABLE IF NOT EXISTS recovery_history (
                 ('Recovery pending', 'Recovery verified', 'Recovery failed', 'Incident reopened')),
     notes       TEXT
 );
+-- 8. Anomaly predictions (one row per reading checked by the ML model)
+CREATE TABLE IF NOT EXISTS anomaly_predictions (
+    id                   INTEGER PRIMARY KEY AUTOINCREMENT,
+    application_id       INTEGER REFERENCES applications(id),
+    timestamp            TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    cpu_percent          REAL,
+    memory_percent       REAL,
+    api_response_time_ms REAL,
+    error_rate           REAL,
+    anomaly_score        REAL NOT NULL,
+    status               TEXT NOT NULL CHECK (status IN ('normal', 'anomaly')),
+    data_source          TEXT NOT NULL DEFAULT 'simulated'
+                         CHECK (data_source IN ('system', 'demo_app', 'simulated'))
+);
