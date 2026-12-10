@@ -6,3 +6,5 @@ _pycache_/
 .venv/
 
 data/*.db
+
+data/models/
