@@ -156,3 +156,25 @@ Root Cause Analysis
 Possible Solution / Recommendation
      ↓
 Dashboard
+
+## Progress: 50% milestone
+
+Working now:
+- FastAPI backend with health, metrics, logs, analysis and incidents APIs
+- Real CPU and memory metrics (labelled "system"); hand-sent data is labelled "simulated"
+- SQLite database with 8 tables
+- Log collection with Python logging saved in the database
+- Isolation Forest anomaly detection (trained on simulated normal data; no accuracy is claimed yet)
+- Rule-based root cause analysis with an evidence score (not a calibrated probability)
+- Troubleshooting recommendations for each cause
+- Incident management (create, list, update, resolve)
+- 9 automated tests
+
+Still to build: incident timeline, failure simulator, recovery verification, frontend connection, final documentation.
+
+How to run:
+1. Create and activate a virtual environment, then install the packages: pip install -r backend/requirements.txt
+2. Train the model: python -m ml.model_training
+3. Start the backend: python -m uvicorn backend.app:app --reload
+4. Open http://127.0.0.1:8000/docs
+5. Run the tests: python -m pytest tests -v
