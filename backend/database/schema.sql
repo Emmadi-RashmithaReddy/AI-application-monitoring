@@ -97,3 +97,12 @@ CREATE TABLE IF NOT EXISTS anomaly_predictions (
     data_source          TEXT NOT NULL DEFAULT 'simulated'
                          CHECK (data_source IN ('system', 'demo_app', 'simulated'))
 );
+-- 9. Incident timeline (the ordered events of one incident)
+CREATE TABLE IF NOT EXISTS incident_timeline (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    incident_id INTEGER NOT NULL REFERENCES incidents(id),
+    timestamp   TEXT NOT NULL,
+    event_type  TEXT NOT NULL,
+    description TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_timeline_incident ON incident_timeline(incident_id, timestamp);

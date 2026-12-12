@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException, Query
 
 from backend.database.incident_repository import get_incident, list_incidents, update_incident
+from backend.database.timeline_repository import get_timeline
 from backend.schemas.analysis import IncidentStatus, IncidentUpdate
 
 router = APIRouter(tags=["Incidents"])
@@ -23,6 +24,15 @@ def read_incident(incident_id: int) -> dict:
     if incident is None:
         raise HTTPException(status_code=404, detail="Incident not found")
     return incident
+
+
+@router.get("/incidents/{incident_id}/timeline")
+def read_timeline(incident_id: int) -> dict:
+    """The events of one incident in time order."""
+    if get_incident(incident_id) is None:
+        raise HTTPException(status_code=404, detail="Incident not found")
+    events = get_timeline(incident_id)
+    return {"incident_id": incident_id, "count": len(events), "timeline": events}
 
 
 @router.patch("/incidents/{incident_id}")
